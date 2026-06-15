@@ -40,3 +40,34 @@ addBtn.addEventListener("click", function () {
   // Clear input after adding
   input.value = "";
 });
+
+// Get all filter buttons
+const filterBtns = document.querySelectorAll(".filter-btn");
+
+// Filter tasks by state
+filterBtns.forEach(function (btn) {
+  btn.addEventListener("click", function (e) {
+    // Remove active class from all buttons
+    filterBtns.forEach((b) => b.classList.remove("active"));
+
+    // Add active class to clicked button
+    btn.classList.add("active");
+
+    const filter = btn.dataset.filter;
+    const tasks = taskList.querySelectorAll("li");
+
+    tasks.forEach(function (task) {
+      switch (filter) {
+        case "all":
+          task.style.display = "flex";
+          break;
+        case "active":
+          task.style.display = task.classList.contains("completed") ? "none" : "flex";
+          break;
+        case "completed":
+          task.style.display = task.classList.contains("completed") ? "flex" : "none";
+          break;
+      }
+    });
+  });
+});

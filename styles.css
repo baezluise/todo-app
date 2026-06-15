@@ -2,3 +2,19 @@
   text-decoration: line-through;
   opacity: 0.5;
 }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.filter-btn {
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
