@@ -9,12 +9,18 @@ function addTask(taskText) {
   li.textContent = taskText;
   taskList.appendChild(li);
 
+  // Toggle completed state on click
+  li.addEventListener("click", function () {
+    li.classList.toggle("completed");
+  });
+
   // Create delete button for the task
   const deleteBtn = document.createElement("button");
   deleteBtn.textContent = "Delete";
 
   //Remove the task when delete button is clicked
-  deleteBtn.addEventListener("click", function () {
+  deleteBtn.addEventListener("click", function (e) {
+    e.stopPropagation(); // Prevent triggering the task click event
     taskList.removeChild(li);
   });
 
