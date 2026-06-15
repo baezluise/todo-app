@@ -8,6 +8,18 @@ function addTask(taskText) {
   const li = document.createElement("li");
   li.textContent = taskText;
   taskList.appendChild(li);
+
+  // Create delete button for the task
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+
+  //Remove the task when delete button is clicked
+  deleteBtn.addEventListener("click", function () {
+    taskList.removeChild(li);
+  });
+
+  li.appendChild(deleteBtn);
+  taskList.appendChild(li);
 }
 
 // Listen for button click
