@@ -2,6 +2,13 @@
 const input = document.getElementById("task-input");
 const addBtn = document.getElementById("add-btn");
 const taskList = document.getElementById("task-list");
+const counter = document.getElementById("counter");
+
+// Update pending tasks counter
+function updateCounter() {
+  const pending = taskList.querySelectorAll("li:not(.completed)").length;
+  counter.textContent = `${pending} task${pending !== 1 ? "s" : ""} pending`;
+}
 
 // Create and add a task to the list
 function addTask(taskText) {
@@ -12,6 +19,7 @@ function addTask(taskText) {
   // Toggle completed state on click
   li.addEventListener("click", function () {
     li.classList.toggle("completed");
+    updateCounter();
   });
 
   // Create delete button for the task
@@ -22,10 +30,12 @@ function addTask(taskText) {
   deleteBtn.addEventListener("click", function (e) {
     e.stopPropagation(); // Prevent triggering the task click event
     taskList.removeChild(li);
+    updateCounter();
   });
 
   li.appendChild(deleteBtn);
   taskList.appendChild(li);
+  updateCounter();
 }
 
 // Listen for button click
@@ -49,7 +59,6 @@ filterBtns.forEach(function (btn) {
   btn.addEventListener("click", function (e) {
     // Remove active class from all buttons
     filterBtns.forEach((b) => b.classList.remove("active"));
-
     // Add active class to clicked button
     btn.classList.add("active");
 
@@ -62,7 +71,7 @@ filterBtns.forEach(function (btn) {
           task.style.display = "flex";
           break;
         case "active":
-          task.style.display = task.classList.contains("completed") ? "none" : "flex";
+          task.style.display = ctask.classList.contains("completed") ? "none" : "flex";
           break;
         case "completed":
           task.style.display = task.classList.contains("completed") ? "flex" : "none";
